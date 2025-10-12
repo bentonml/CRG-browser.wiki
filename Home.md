@@ -1,3 +1,5 @@
+Welcome to the official Wiki for CoRGi!
+
 CoRGi is a website for analyzing comparative regulatory genomics between the following species: Macaca mulatta (rhesus macaque), Mus musculus (house mouse), and Homo sapiens (human). It includes pages for browsing genomes, comparing genes, and computing metrics. This website is not yet available for public viewing.
 
 Developers and users should [read the documentation available in the wiki](https://github.com/WesterfieldCRL/CRG-browser/wiki). Please read the documentation before opening an issue or creating a pull request.
