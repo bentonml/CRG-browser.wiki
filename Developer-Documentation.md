@@ -1,0 +1,1 @@
+CoRGi's development began in August 2025 when five Baylor University undergraduate students enrolled in the Department of Computer Science's capstone course. [They were provided with a project description outlining tasks and deliverables.](https://github.com/user-attachments/files/22871451/project-description.pdf)
