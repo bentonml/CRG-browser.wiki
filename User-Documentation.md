@@ -6,4 +6,5 @@ When you first open CoRGi, you should see our home page. We have three other pag
 * The second contains an interactive visualization for comparing genes, their regulatory elements, and interspecies differences;
 * The third contains comparative visualizations that show metrics quanitifying genetic differences between the three topic species.
 
-# How to browse genes
+# UNDER CONSTRUCTION BECAUSE WE ARE CHANGING THE FRONT-END DRASTICALLY
+
