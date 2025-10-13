@@ -5,3 +5,7 @@ CoRGi is a website for analyzing comparative regulatory genomics between the fol
 Developers and users should [read the documentation available in the wiki](https://github.com/WesterfieldCRL/CRG-browser/wiki). Please read the documentation before opening an issue or creating a pull request.
 
 CoRGi is free for anyone to use. It is developed by undergraduate students in Baylor University's Department of Computer Science. We do not receive compensation for our work, but we love to hear about any questions, comments, or concerns! Please email Kiron at kiron_ang1@baylor.edu and he will forward your message to the rest of the development team.
+
+Developers, please read [the Developer Documentation to learn more about testing CoRGi locally and contributing to its development.](https://github.com/WesterfieldCRL/CRG-browser/wiki/Developer-Documentation)
+
+Users, please read [the User Documentation to learn more about using the public website to analyze genomic data.](https://github.com/WesterfieldCRL/CRG-browser/wiki/User-Documentation)
