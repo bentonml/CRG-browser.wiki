@@ -28,8 +28,8 @@ npm run dev
 
 CoRGi's files are organized into three main categories, aside from files related to metadata and Docker: ``backend``, ``database``, and ``frontend``.
 
-## Back end
+## Back End
 
 ## Database
 
-## Front end
+## Front End
