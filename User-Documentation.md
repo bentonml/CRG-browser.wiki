@@ -8,3 +8,6 @@ When you first open CoRGi, you should see our home page. We have three other pag
 
 ## Regulatory Comparison
 
+## Methods
+
+Ensembl, UCSC Genome Browser (enhancer, promoter), PhastWeb, Liftover, bedtools, motifmaps, Mouse Genome Informatics, histone signal data, 
