@@ -8,6 +8,15 @@ When you first open CoRGi, you should see our home page. We have three other pag
 
 ## Regulatory Comparison
 
-## Methods
+## Data Websites
 
-Ensembl, UCSC Genome Browser (enhancer, promoter), PhastWeb, Liftover, bedtools, motifmaps, Mouse Genome Informatics, histone signal data, 
+We collected our data from the following websites:
+
+- https://useast.ensembl.org/index.html
+- https://www.informatics.jax.org
+- https://genome.ucsc.edu
+- http://compgen.cshl.edu/phastweb
+- https://github.com/arq5x/bedtools2
+- https://motifmap.ics.uci.edu
+
+Additional data was provided by our supervisor, Dr. Mary Lauren Benton.
