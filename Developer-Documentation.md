@@ -28,8 +28,10 @@ npm run dev
 
 CoRGi's files are organized into three main categories, aside from files related to metadata and Docker: ``backend``, ``database``, and ``frontend``.
 
-## Back End
+## ``/backend``
 
-## Database
+We used the Python framework FastAPI for CoRGi's backend. 
 
-## Front End
+## ``/database``
+
+## ``/frontend``
