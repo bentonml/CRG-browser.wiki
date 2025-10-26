@@ -12,7 +12,7 @@ CoRGi's development began in August 2025 when five Baylor University undergradua
 
 5. Run ``docker compose up --build -d``.
 
-6. In the "Containers" section, click on the link "
+6. In the "Containers" section, click on the link to localhost to view the website.
 
 7. To stop and delete all containers, images, and volumes, run ``docker compose down -v --rmi all --remove-orphans``.
 
@@ -30,7 +30,7 @@ CoRGi's files are organized into three main categories, aside from files related
 
 ## ``/backend``
 
-CoRGi uses the Python framework FastAPI. 
+CoRGi uses the Python framework FastAPI, along with SQLAlchemy. 
 
 ## ``/database``
 
