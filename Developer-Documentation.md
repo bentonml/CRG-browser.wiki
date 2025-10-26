@@ -30,7 +30,9 @@ CoRGi's files are organized into three main categories, aside from files related
 
 ## ``/backend``
 
-CoRGi uses the Python framework FastAPI, along with SQLAlchemy. 
+CoRGi uses the Python framework FastAPI, along with SQLAlchemy. The directory ``/backend/app`` contains three relevant Python files: ``dependencies.py``, ``main.py``, and ``models.py``. The file ``dependencies.py`` prepares the database for asynchronous connections. The file ``models.py`` defines CoRGi's database schema with SQLAlchemy classes. The file ``main.py`` organizes API endpoints with routers and defines asynchronous functions for loading CSV data into the database.
+
+The ``/backend`` directory contains two directories: ``/backend/data`` and ``/backend/routers``. The ``data`` directory houses the CSV data files prepared by the bioinformatics students on CoRGi's development team. The ``routers`` directory contains Python files that define asynchronous functions for retrieving data from the database.
 
 ## ``/database``
 
