@@ -36,7 +36,7 @@ The ``/backend`` directory contains two directories: ``/backend/data`` and ``/ba
 
 ## ``/database``
 
-CoRGi uses PostgreSQL.
+CoRGi uses PostgreSQL. The file ``/database/database.sql`` is an SQL script that creates a relational database schema with six tables. It also includes foreign key relationships to reduce memory overhead.
 
 ## ``/frontend``
 
