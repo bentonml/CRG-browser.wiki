@@ -18,7 +18,7 @@ CoRGi's development began in August 2025 when five Baylor University undergradua
 
 8. To make changes to CoRGi, modify the files locally and then repeat steps #5 through #7.
 
-This workflow is slow. If you only edit the front end, use ``docker compose up backend db --build -d`` to execute the back end code. Then, run the following commands:
+This workflow is slow. If you only want to edit the front end, use ``docker compose up backend db --build -d`` to execute the backend code. Then, run the following commands:
 
 ```
 cd frontend
