@@ -30,13 +30,20 @@ CoRGi's files are organized into three main categories, aside from files related
 
 ## ``/backend``
 
-CoRGi uses the Python framework FastAPI, along with SQLAlchemy. The directory ``/backend/app`` contains three relevant Python files: ``dependencies.py``, ``main.py``, and ``models.py``. The file ``dependencies.py`` prepares the database for asynchronous connections. The file ``models.py`` defines CoRGi's database schema with SQLAlchemy classes. The file ``main.py`` organizes API endpoints with routers and defines asynchronous functions for loading CSV data into the database.
+CoRGi uses the Python framework FastAPI, along with SQLAlchemy. The directory ``/backend/app`` contains three relevant Python files: ``utils.py``, ``main.py``, and ``models.py``. The file ``utils.py`` prepares the database for asynchronous connections. The file ``models.py`` defines CoRGi's database schema with SQLAlchemy classes. The file ``main.py`` organizes API endpoints with routers and defines asynchronous functions for loading CSV data into the database.
 
 The ``/backend`` directory contains two directories: ``/backend/data`` and ``/backend/routers``. The ``data`` directory houses the CSV data files prepared by the bioinformatics students on CoRGi's development team. The ``routers`` directory contains Python files that define asynchronous functions for retrieving data from the database.
+
+All of the files in the ``/backend/routers`` directory are named based on what table in the database they are interacting with.
+Only exception is the regulatory elements file which contains any functions pertaining to the Variants, TranscriptionFactorBindingSites or the EN
+nhancersPromoters table.
 
 ## ``/database``
 
 CoRGi uses PostgreSQL. The file ``/database/database.sql`` is an SQL script that creates a relational database schema with six tables. It also includes foreign key relationships to reduce memory overhead.
+
+<img width="1000" height="500" alt="Untitled Diagram_2025-11-10T02_10_37 270Z" src="https://github.com/user-attachments/assets/039867c8-9032-4fae-a2ff-4a55f59af26a" />
+
 
 ## ``/frontend``
 
