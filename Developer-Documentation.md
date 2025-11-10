@@ -25,6 +25,7 @@ cd frontend
 npm install
 npm run dev
 ```
+You will also need to change the ``apiUrl`` in ``next.config.js`` from ``'http://backend:8000'`` to ``'http://localhost:8000'``
 
 CoRGi's files are organized into three main categories, aside from files related to metadata and Docker: ``backend``, ``database``, and ``frontend``.
 
