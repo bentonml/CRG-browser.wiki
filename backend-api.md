@@ -1,14 +1,5 @@
 # FastAPI
 
-
-
-# Base URL
-
-
-| URL | Description |
-|-----|-------------|
-
-
 # APIs
 
 ## GET /genes/names
