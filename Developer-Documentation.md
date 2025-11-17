@@ -49,3 +49,7 @@ CoRGi uses PostgreSQL. The file ``/database/database.sql`` is an SQL script that
 ## ``/frontend``
 
 CoRGi uses TypeScript and Next.js.
+
+## Overlap Statistics
+
+To reproduce the CSV file with overlap statistics, please use [this interactive Python notebook.](https://github.com/user-attachments/files/23593404/Finalized_Overlap.ipynb) This notebook was developed with Google Colab. It takes BED files as input.
