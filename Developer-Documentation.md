@@ -53,3 +53,12 @@ CoRGi uses TypeScript and Next.js.
 ## Overlap Statistics
 
 To reproduce the CSV file with overlap statistics, please use [this interactive Python notebook.](https://github.com/user-attachments/files/23593404/Finalized_Overlap.ipynb) This notebook was developed with Google Colab. It takes BED files as input.
+
+## Data: TFBS, Enhancers, Promoters, and Variants
+
+For those interested in investigating overlaps and regulatory elements further, you may access two CSV files:
+* [Enhancers_And_Promoters.csv](https://github.com/user-attachments/files/23638619/Enhancers_And_Promoters.csv)
+* [Transcription_Factor_Binding_Sites.csv](https://github.com/user-attachments/files/23638620/Transcription_Factor_Binding_Sites.csv)
+
+You may also access a TSV file for variant data:
+* [Variants.tsv](https://github.com/user-attachments/files/23638639/Variants.tsv)
