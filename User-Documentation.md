@@ -148,9 +148,8 @@ The Gene Comparison page provides evolutionary conservation analysis using two c
 Navigate to the **Gene Comparison** page from the top navigation bar.
 
 **Available Resources:**
-- **Spreadsheet Link** - Click the link at the top of the page to access comprehensive conservation data in spreadsheet format
-- **Visual Histograms** - View distribution plots of conservation scores for each gene
-- **Download Options** - Export individual gene data for external analysis
+- **Visual Histograms** - View distribution plots of conservation scores (Phastweb produced) for each gene
+- **Download Options** - Export scores for any histogram to the right of each gene presented
 
 ### Step 2: Understanding Conservation Scores
 
@@ -158,12 +157,12 @@ CoRGi provides two types of conservation scores, each offering different insight
 
 #### PhastCons Scores
 
-**What it measures:** The probability that a nucleotide is part of a conserved element
+**What it measures:** The probability that a nucleotide is conserved relative to the 100 way vertebrate analysis by phastweb's phylogenetic tree
 
 **Interpretation:**
 - Scores range from 0 to 1
-- **High scores (close to 1):** Indicate the nucleotide is likely under selective pressure and functionally important
-- **Low scores (close to 0):** Suggest less evolutionary constraint
+- **High scores (close to 1):** Indicate the nucleotide is likely under selective pressure and functionally important because it was more conserved
+- **Low scores (close to 0):** Suggest less evolutionary constraint because less conserved
 - PhastCons is particularly good at identifying **contiguous conserved regions** like regulatory elements
 
 **Use cases:**
@@ -191,8 +190,8 @@ CoRGi provides two types of conservation scores, each offering different insight
 
 **Histograms:**
 - Each gene has histogram visualizations showing the distribution of PhastCons and PhyloP scores
-- The x-axis shows the score range
-- The y-axis shows frequency/count of nucleotides with each score
+- The x-axis shows the human base pair sequence
+- The y-axis shows the scores for each base pair position
 - These distributions help you understand overall conservation patterns for each gene
 
 ### Step 4: Downloading Gene-Specific Data
@@ -216,7 +215,14 @@ For more detailed analysis, you can download raw conservation data:
 - Integrate with other genomic datasets
 - Correlate conservation with experimental data
 
-### Step 5: Interpreting Results
+### Step 5: Accessing Overlap BED data for CRF and gene comparison
+
+- **Spreadsheet Link** - Click the link at the top of the page to access comprehensive overlap data in spreadsheet format (not conservation score that the histograms display)
+- These data use BEDtools intersect commands "-woa" for maximized conservation of data while adding columns of context for how much overlap exists 
+- -F and -f values minimized to 1E-9 to include any and all overlaps
+- Utilization is key for concise analysis of CRF distributions that compact what the genome browser can visually display
+
+### Step 6: Interpreting Results
 
 **Highly Conserved Regions:**
 - High PhastCons scores + positive PhyloP scores
@@ -226,6 +232,7 @@ For more detailed analysis, you can download raw conservation data:
   - Enhancers
   - Transcription factor binding sites
   - Other regulatory elements
+  - functional codons
 
 **Rapidly Evolving Regions:**
 - Negative PhyloP scores
@@ -239,6 +246,9 @@ For more detailed analysis, you can download raw conservation data:
 - PhyloP scores near zero
 - Less likely to be functionally constrained
 
+**Overlaps:**
+- Users can download all overlap data concise as an easily usable CSV with all positions of overlap across any gene despite many overlaps 
+- Easily convertable for plotting of any Bioinformatic capacity
 ---
 
 ## Understanding the Data
