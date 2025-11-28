@@ -1,9 +1,14 @@
 ---
 title: FastAPI v0.1.0
 language_tabs:
-  - python_Python: python_Python
-language_clients:
-  - python_Python: ""
+  - shell: Shell
+  - http: HTTP
+  - javascript: JavaScript
+  - ruby: Ruby
+  - python: Python
+  - php: PHP
+  - java: Java
+  - go: Go
 toc_footers: []
 includes: []
 search: true
@@ -22,13 +27,150 @@ generator: widdershins v4.0.1
 
 Endpoints only interacting with the Genes database table.
 
-## Get all gene names
+## get_names_genes_names_get
 
 <a id="opIdget_names_genes_names_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /genes/names \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /genes/names HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/genes/names',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/genes/names',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/genes/names', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/genes/names', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/genes/names");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/genes/names", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /genes/names`
+
+*Get all gene names*
 
 Returns a distinct list of all genes in the database
 
@@ -42,13 +184,13 @@ Returns a distinct list of all genes in the database
 ]
 ```
 
-<h3 id="get-all-gene-names-responses">Responses</h3>
+<h3 id="get_names_genes_names_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 
-<h3 id="get-all-gene-names-responseschema">Response Schema</h3>
+<h3 id="get_names_genes_names_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -62,19 +204,159 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Get's gene id
+## get_id_genes_id_get
 
 <a id="opIdget_id_genes_id_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /genes/id?name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /genes/id?name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/genes/id?name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/genes/id',
+  params: {
+  'name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/genes/id', params={
+  'name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/genes/id', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/genes/id?name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/genes/id", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /genes/id`
+
+*Get's gene id*
 
 Returns id of gene matching the given gene name
 
 Raises a 404 exception if unable to find a matching gene
 
-<h3 id="get's-gene-id-parameters">Parameters</h3>
+<h3 id="get_id_genes_id_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -88,7 +370,7 @@ Raises a 404 exception if unable to find a matching gene
 0
 ```
 
-<h3 id="get's-gene-id-responses">Responses</h3>
+<h3 id="get_id_genes_id_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -99,24 +381,702 @@ Raises a 404 exception if unable to find a matching gene
 This operation does not require authentication
 </aside>
 
+<h1 id="fastapi-species">Species</h1>
+
+Endpoints only interacting with the Species database table.
+
+## get_names_species_names_get
+
+<a id="opIdget_names_species_names_get"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /species/names \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /species/names HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/species/names',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/species/names',
+  params: {
+  }, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/species/names', headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/species/names', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/species/names");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/species/names", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /species/names`
+
+*Gets all species names*
+
+Returns a distinct list of all species in the database
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  "string"
+]
+```
+
+<h3 id="get_names_species_names_get-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
+
+<h3 id="get_names_species_names_get-responseschema">Response Schema</h3>
+
+Status Code **200**
+
+*Response Get Names Species Names Get*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|Response Get Names Species Names Get|[string]|false|none|none|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## get_id_species_id_get
+
+<a id="opIdget_id_species_id_get"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /species/id?name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /species/id?name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/species/id?name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/species/id',
+  params: {
+  'name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/species/id', params={
+  'name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/species/id', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/species/id?name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/species/id", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /species/id`
+
+*Get's species id*
+
+Returns id of species matching the given species name
+
+Raises a 404 exception if unable to find a matching species
+
+<h3 id="get_id_species_id_get-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|name|query|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+0
+```
+
+<h3 id="get_id_species_id_get-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|integer|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## get_assemblies_species_assemblies_get
+
+<a id="opIdget_assemblies_species_assemblies_get"></a>
+
+> Code samples
+
+```shell
+# You can also use wget
+curl -X GET /species/assemblies?species_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /species/assemblies?species_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/species/assemblies?species_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/species/assemblies',
+  params: {
+  'species_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/species/assemblies', params={
+  'species_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/species/assemblies', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/species/assemblies?species_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/species/assemblies", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
+`GET /species/assemblies`
+
+*Get's assemblies*
+
+Returns the assembly for the given species name
+
+Raises a 404 exception if unable to find a matching species
+
+<h3 id="get_assemblies_species_assemblies_get-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|species_name|query|string|true|none|
+
+> Example responses
+
+> 200 Response
+
+```json
+{
+  "assembly": "string"
+}
+```
+
+<h3 id="get_assemblies_species_assemblies_get-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|[Assembly](#schemaassembly)|
+|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 <h1 id="fastapi-conservation-scores">Conservation Scores</h1>
 
 Endpoints only interacting with the ConservationScores and ConservationNucleotides database tables.
 
-## Gets the histogram data
+## get_histogram_data_conservation_scores_histogram_data_get
 
 <a id="opIdget_histogram_data_conservation_scores_histogram_data_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /conservation_scores/histogram_data?species_name=string&gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /conservation_scores/histogram_data?species_name=string&gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/conservation_scores/histogram_data?species_name=string&gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/conservation_scores/histogram_data',
+  params: {
+  'species_name' => 'string',
+'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/conservation_scores/histogram_data', params={
+  'species_name': 'string',  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/conservation_scores/histogram_data', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/conservation_scores/histogram_data?species_name=string&gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/conservation_scores/histogram_data", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /conservation_scores/histogram_data`
+
+*Gets the histogram data*
 
 Returns a list of tuples, containg in the format [nucleotide, phastcon_score, phylop_score]
 
 The data returned is retreived for the provided gene and species name.
 If unable to find a matching gene and species, will raise a 404 exception.
 
-<h3 id="gets-the-histogram-data-parameters">Parameters</h3>
+<h3 id="get_histogram_data_conservation_scores_histogram_data_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -137,14 +1097,14 @@ If unable to find a matching gene and species, will raise a 404 exception.
 ]
 ```
 
-<h3 id="gets-the-histogram-data-responses">Responses</h3>
+<h3 id="get_histogram_data_conservation_scores_histogram_data_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-the-histogram-data-responseschema">Response Schema</h3>
+<h3 id="get_histogram_data_conservation_scores_histogram_data_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -166,19 +1126,160 @@ This operation does not require authentication
 
 Endpoints mainly dealing with the RegulatorySequences database table.
 
-## Get's Regulatory Sequence id
+## get_id_sequences_id_get
 
 <a id="opIdget_id_sequences_id_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/id?species_name=string&gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/id?species_name=string&gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/id?species_name=string&gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/id',
+  params: {
+  'species_name' => 'string',
+'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/id', params={
+  'species_name': 'string',  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/id', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/id?species_name=string&gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/id", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/id`
+
+*Get's Regulatory Sequence id*
 
 Returns id of regulatory sequence matching the given gene and species names
 
 Raises a 404 exception if unable to find a sequence matching given gene and species
 
-<h3 id="get's-regulatory-sequence-id-parameters">Parameters</h3>
+<h3 id="get_id_sequences_id_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -193,7 +1294,7 @@ Raises a 404 exception if unable to find a sequence matching given gene and spec
 0
 ```
 
-<h3 id="get's-regulatory-sequence-id-responses">Responses</h3>
+<h3 id="get_id_sequences_id_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -204,19 +1305,160 @@ Raises a 404 exception if unable to find a sequence matching given gene and spec
 This operation does not require authentication
 </aside>
 
-## Get's full sequence of nucleotides
+## get_sequence_sequences_sequence_get
 
 <a id="opIdget_sequence_sequences_sequence_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/sequence?gene_name=string&species_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/sequence?gene_name=string&species_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/sequence?gene_name=string&species_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/sequence',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/sequence', params={
+  'gene_name': 'string',  'species_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/sequence', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/sequence?gene_name=string&species_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/sequence", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/sequence`
+
+*Get's full sequence of nucleotides*
 
 Returns complete sequence of nucleotides matching given gene and species name.
 
 Raises a 404 exception if unable to find a sequence matching given gene and species
 
-<h3 id="get's-full-sequence-of-nucleotides-parameters">Parameters</h3>
+<h3 id="get_sequence_sequences_sequence_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -231,7 +1473,7 @@ Raises a 404 exception if unable to find a sequence matching given gene and spec
 "string"
 ```
 
-<h3 id="get's-full-sequence-of-nucleotides-responses">Responses</h3>
+<h3 id="get_sequence_sequences_sequence_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -242,19 +1484,162 @@ Raises a 404 exception if unable to find a sequence matching given gene and spec
 This operation does not require authentication
 </aside>
 
-## Gets range of nucleotides
+## get_sequence_range_sequences_range_get
 
 <a id="opIdget_sequence_range_sequences_range_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/range?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/range?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/range?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/range',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/range', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/range', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/range?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/range", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/range`
+
+*Gets range of nucleotides*
 
 Returns a segment of the stored nucleotide sequence starting and ending at the provided coordinares.
 
 Raises a 400 exception if the start or end coordinates are not within the stored sequence of nucleotides.
 
-<h3 id="gets-range-of-nucleotides-parameters">Parameters</h3>
+<h3 id="get_sequence_range_sequences_range_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -271,7 +1656,7 @@ Raises a 400 exception if the start or end coordinates are not within the stored
 "string"
 ```
 
-<h3 id="gets-range-of-nucleotides-responses">Responses</h3>
+<h3 id="get_sequence_range_sequences_range_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -282,17 +1667,157 @@ Raises a 400 exception if the start or end coordinates are not within the stored
 This operation does not require authentication
 </aside>
 
-## Get's dict of allignment numbers.
+## get_allignment_numbers_sequences_allignment_numbers_get
 
 <a id="opIdget_allignment_numbers_sequences_allignment_numbers_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/allignment_numbers?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/allignment_numbers?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/allignment_numbers?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/allignment_numbers',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/allignment_numbers', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/allignment_numbers', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/allignment_numbers?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/allignment_numbers", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/allignment_numbers`
+
+*Get's dict of allignment numbers.*
 
 Returns a dictionary mapping each species to their respective allignment numbers for the given gene name.
 
-<h3 id="get's-dict-of-allignment-numbers.-parameters">Parameters</h3>
+<h3 id="get_allignment_numbers_sequences_allignment_numbers_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -309,14 +1834,14 @@ Returns a dictionary mapping each species to their respective allignment numbers
 }
 ```
 
-<h3 id="get's-dict-of-allignment-numbers.-responses">Responses</h3>
+<h3 id="get_allignment_numbers_sequences_allignment_numbers_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="get's-dict-of-allignment-numbers.-responseschema">Response Schema</h3>
+<h3 id="get_allignment_numbers_sequences_allignment_numbers_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -330,19 +1855,160 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets start and end coordinates for gene.
+## get_genomic_coordinate_sequences_genomic_coordinate_get
 
 <a id="opIdget_genomic_coordinate_sequences_genomic_coordinate_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/genomic_coordinate?gene_name=string&species_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/genomic_coordinate?gene_name=string&species_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/genomic_coordinate?gene_name=string&species_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/genomic_coordinate',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/genomic_coordinate', params={
+  'gene_name': 'string',  'species_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/genomic_coordinate', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/genomic_coordinate?gene_name=string&species_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/genomic_coordinate", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/genomic_coordinate`
+
+*Gets start and end coordinates for gene.*
 
 Returns the start and end coordinates of the selected gene name for the given species name.
 
 Raises 404 exception if unable to find sequence matching given gene and species.
 
-<h3 id="gets-start-and-end-coordinates-for-gene.-parameters">Parameters</h3>
+<h3 id="get_genomic_coordinate_sequences_genomic_coordinate_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -360,7 +2026,7 @@ Raises 404 exception if unable to find sequence matching given gene and species.
 }
 ```
 
-<h3 id="gets-start-and-end-coordinates-for-gene.-responses">Responses</h3>
+<h3 id="get_genomic_coordinate_sequences_genomic_coordinate_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -371,17 +2037,158 @@ Raises 404 exception if unable to find sequence matching given gene and species.
 This operation does not require authentication
 </aside>
 
-## Get's start and end for sequence
+## get_sequence_coordinate_sequences_sequence_coordinate_get
 
 <a id="opIdget_sequence_coordinate_sequences_sequence_coordinate_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/sequence_coordinate?gene_name=string&species_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/sequence_coordinate?gene_name=string&species_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/sequence_coordinate?gene_name=string&species_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/sequence_coordinate',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/sequence_coordinate', params={
+  'gene_name': 'string',  'species_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/sequence_coordinate', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/sequence_coordinate?gene_name=string&species_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/sequence_coordinate", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/sequence_coordinate`
+
+*Get's start and end for sequence*
 
 Returns the start and end coordinates
 
-<h3 id="get's-start-and-end-for-sequence-parameters">Parameters</h3>
+<h3 id="get_sequence_coordinate_sequences_sequence_coordinate_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -399,7 +2206,7 @@ Returns the start and end coordinates
 }
 ```
 
-<h3 id="get's-start-and-end-for-sequence-responses">Responses</h3>
+<h3 id="get_sequence_coordinate_sequences_sequence_coordinate_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -410,17 +2217,157 @@ Returns the start and end coordinates
 This operation does not require authentication
 </aside>
 
-## Get dictionary of coordinates
+## get_all_sequence_coordinates_sequences_all_sequence_coordinates_get
 
 <a id="opIdget_all_sequence_coordinates_sequences_all_sequence_coordinates_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/all_sequence_coordinates?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/all_sequence_coordinates?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/all_sequence_coordinates?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/all_sequence_coordinates',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/all_sequence_coordinates', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/all_sequence_coordinates', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/all_sequence_coordinates?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/all_sequence_coordinates", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/all_sequence_coordinates`
+
+*Get dictionary of coordinates*
 
 Returns a dictionary mapping species names to the genomic start and end coordinates for the stored sequences.
 
-<h3 id="get-dictionary-of-coordinates-parameters">Parameters</h3>
+<h3 id="get_all_sequence_coordinates_sequences_all_sequence_coordinates_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -443,14 +2390,14 @@ Returns a dictionary mapping species names to the genomic start and end coordina
 }
 ```
 
-<h3 id="get-dictionary-of-coordinates-responses">Responses</h3>
+<h3 id="get_all_sequence_coordinates_sequences_all_sequence_coordinates_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="get-dictionary-of-coordinates-responseschema">Response Schema</h3>
+<h3 id="get_all_sequence_coordinates_sequences_all_sequence_coordinates_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -466,17 +2413,157 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Get dictionary of gene coordinates
+## get_all_geonomic_coordinates_sequences_all_geonomic_coordinates_get
 
 <a id="opIdget_all_geonomic_coordinates_sequences_all_geonomic_coordinates_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/all_geonomic_coordinates?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/all_geonomic_coordinates?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/all_geonomic_coordinates?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/all_geonomic_coordinates',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/all_geonomic_coordinates', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/all_geonomic_coordinates', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/all_geonomic_coordinates?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/all_geonomic_coordinates", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/all_geonomic_coordinates`
+
+*Get dictionary of gene coordinates*
 
 Returns a dictionary mapping species names to the genomic start and end coordinates of the gene for the stored sequences.
 
-<h3 id="get-dictionary-of-gene-coordinates-parameters">Parameters</h3>
+<h3 id="get_all_geonomic_coordinates_sequences_all_geonomic_coordinates_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -499,14 +2586,14 @@ Returns a dictionary mapping species names to the genomic start and end coordina
 }
 ```
 
-<h3 id="get-dictionary-of-gene-coordinates-responses">Responses</h3>
+<h3 id="get_all_geonomic_coordinates_sequences_all_geonomic_coordinates_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="get-dictionary-of-gene-coordinates-responseschema">Response Schema</h3>
+<h3 id="get_all_geonomic_coordinates_sequences_all_geonomic_coordinates_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -522,19 +2609,159 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets alligned offsets from zero
+## get_sequence_offsets_sequences_sequence_offsets_get
 
 <a id="opIdget_sequence_offsets_sequences_sequence_offsets_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/sequence_offsets?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/sequence_offsets?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/sequence_offsets?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/sequence_offsets',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/sequence_offsets', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/sequence_offsets', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/sequence_offsets?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/sequence_offsets", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/sequence_offsets`
+
+*Gets alligned offsets from zero*
 
 Returns offsets from zero in a dictionary mapped to each species, along with the maximum value of the sequences.
 
 The sequences are alligned along the start of the gene in each species's sequence, and then shifted so the smallest value is at zero.
 
-<h3 id="gets-alligned-offsets-from-zero-parameters">Parameters</h3>
+<h3 id="get_sequence_offsets_sequences_sequence_offsets_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -554,7 +2781,7 @@ The sequences are alligned along the start of the gene in each species's sequenc
 }
 ```
 
-<h3 id="gets-alligned-offsets-from-zero-responses">Responses</h3>
+<h3 id="get_sequence_offsets_sequences_sequence_offsets_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -565,20 +2792,164 @@ The sequences are alligned along the start of the gene in each species's sequenc
 This operation does not require authentication
 </aside>
 
-## Gets a proccessed list of nucleotides
+## get_mapped_nucleotides_sequences_mapped_nucleotides_get
 
 <a id="opIdget_mapped_nucleotides_sequences_mapped_nucleotides_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /sequences/mapped_nucleotides?gene_name=string&species_name=string&start=0&end=0&show_letters=true \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /sequences/mapped_nucleotides?gene_name=string&species_name=string&start=0&end=0&show_letters=true HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/sequences/mapped_nucleotides?gene_name=string&species_name=string&start=0&end=0&show_letters=true',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/sequences/mapped_nucleotides',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer',
+'show_letters' => 'boolean'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/sequences/mapped_nucleotides', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0',  'show_letters': 'true'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/sequences/mapped_nucleotides', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/sequences/mapped_nucleotides?gene_name=string&species_name=string&start=0&end=0&show_letters=true");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/sequences/mapped_nucleotides", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /sequences/mapped_nucleotides`
+
+*Gets a proccessed list of nucleotides*
 
 Returns a list of numbers and strings, where the numbers represent widths and add up to 100, and the strings are the nucleotide for that segment.
 
 This is for use in a component in the fronted.
 If show_letters is passed as true than nucleotides of the same type that are next to each other will not be combined so that they show up better when displayed in the frontend.
 
-<h3 id="gets-a-proccessed-list-of-nucleotides-parameters">Parameters</h3>
+<h3 id="get_mapped_nucleotides_sequences_mapped_nucleotides_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -601,14 +2972,14 @@ If show_letters is passed as true than nucleotides of the same type that are nex
 ]
 ```
 
-<h3 id="gets-a-proccessed-list-of-nucleotides-responses">Responses</h3>
+<h3 id="get_mapped_nucleotides_sequences_mapped_nucleotides_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-a-proccessed-list-of-nucleotides-responseschema">Response Schema</h3>
+<h3 id="get_mapped_nucleotides_sequences_mapped_nucleotides_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -629,17 +3000,157 @@ This operation does not require authentication
 
 Endpoints mainly dealing with any of the regulatory element tables, namely the tables EnhancersPromoters, TranscriptionFactorBindingSites, and Variants
 
-## Gets all TFBS in given gene
+## get_all_TFBS_elements_all_TFBS_get
 
 <a id="opIdget_all_TFBS_elements_all_TFBS_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /elements/all_TFBS?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /elements/all_TFBS?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/elements/all_TFBS?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/elements/all_TFBS',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/elements/all_TFBS', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/elements/all_TFBS', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/all_TFBS?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/elements/all_TFBS", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /elements/all_TFBS`
+
+*Gets all TFBS in given gene*
 
 Returns a distinct list of strings, which are the names of all transcription factor binding sites found for the given gene name.
 
-<h3 id="gets-all-tfbs-in-given-gene-parameters">Parameters</h3>
+<h3 id="get_all_tfbs_elements_all_tfbs_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -655,14 +3166,14 @@ Returns a distinct list of strings, which are the names of all transcription fac
 ]
 ```
 
-<h3 id="gets-all-tfbs-in-given-gene-responses">Responses</h3>
+<h3 id="get_all_tfbs_elements_all_tfbs_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-all-tfbs-in-given-gene-responseschema">Response Schema</h3>
+<h3 id="get_all_tfbs_elements_all_tfbs_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -676,17 +3187,157 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets all variants in given gene
+## get_all_variants_elements_all_variants_get
 
 <a id="opIdget_all_variants_elements_all_variants_get"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X GET /elements/all_variants?gene_name=string \
+  -H 'Accept: application/json'
+
+```
+
+```http
+GET /elements/all_variants?gene_name=string HTTP/1.1
+
+Accept: application/json
+
+```
+
+```javascript
+
+const headers = {
+  'Accept':'application/json'
+};
+
+fetch('/elements/all_variants?gene_name=string',
+{
+  method: 'GET',
+
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Accept' => 'application/json'
+}
+
+result = RestClient.get '/elements/all_variants',
+  params: {
+  'gene_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Accept': 'application/json'
+}
+
+r = requests.get('/elements/all_variants', params={
+  'gene_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('GET','/elements/all_variants', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/all_variants?gene_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("GET");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("GET", "/elements/all_variants", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `GET /elements/all_variants`
+
+*Gets all variants in given gene*
 
 Returns a distinct list of all the variants in the given gene represented as strings.
 
-<h3 id="gets-all-variants-in-given-gene-parameters">Parameters</h3>
+<h3 id="get_all_variants_elements_all_variants_get-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -702,14 +3353,14 @@ Returns a distinct list of all the variants in the given gene represented as str
 ]
 ```
 
-<h3 id="gets-all-variants-in-given-gene-responses">Responses</h3>
+<h3 id="get_all_variants_elements_all_variants_get-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-all-variants-in-given-gene-responseschema">Response Schema</h3>
+<h3 id="get_all_variants_elements_all_variants_get-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -723,13 +3374,163 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets a dictionary mapping species to their variants.
+## get_variants_dict_elements_variants_dict_post
 
 <a id="opIdget_variants_dict_elements_variants_dict_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/variants_dict?gene_name=string&species_name=string \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/variants_dict?gene_name=string&species_name=string HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/variants_dict?gene_name=string&species_name=string',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/variants_dict',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/variants_dict', params={
+  'gene_name': 'string',  'species_name': 'string'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/variants_dict', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/variants_dict?gene_name=string&species_name=string");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/variants_dict", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/variants_dict`
+
+*Gets a dictionary mapping species to their variants.*
 
 Returns a dictionary of species names to a distinct list of all variants found for the given gene and species.
  Additionally only returns variants in the given variant list.
@@ -742,7 +3543,7 @@ Returns a dictionary of species names to a distinct list of all variants found f
 ]
 ```
 
-<h3 id="gets-a-dictionary-mapping-species-to-their-variants.-parameters">Parameters</h3>
+<h3 id="get_variants_dict_elements_variants_dict_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -777,7 +3578,7 @@ Returns a dictionary of species names to a distinct list of all variants found f
 }
 ```
 
-<h3 id="gets-a-dictionary-mapping-species-to-their-variants.-responses">Responses</h3>
+<h3 id="get_variants_dict_elements_variants_dict_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
@@ -788,13 +3589,165 @@ Returns a dictionary of species names to a distinct list of all variants found f
 This operation does not require authentication
 </aside>
 
-## Gets all variants in the given gene and species, filtered by given list.
+## get_filtered_variants_elements_filtered_variants_post
 
 <a id="opIdget_filtered_variants_elements_filtered_variants_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/filtered_variants?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/filtered_variants?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/filtered_variants?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/filtered_variants',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/filtered_variants', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/filtered_variants', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/filtered_variants?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/filtered_variants", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/filtered_variants`
+
+*Gets all variants in the given gene and species, filtered by given list.*
 
 Returns a list of Elements for the given gene and species names.
  Additionally only returns elements that are present in the given list.
@@ -808,7 +3761,7 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-variants-in-the-given-gene-and-species,-filtered-by-given-list.-parameters">Parameters</h3>
+<h3 id="get_filtered_variants_elements_filtered_variants_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -833,14 +3786,14 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-variants-in-the-given-gene-and-species,-filtered-by-given-list.-responses">Responses</h3>
+<h3 id="get_filtered_variants_elements_filtered_variants_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-all-variants-in-the-given-gene-and-species,-filtered-by-given-list.-responseschema">Response Schema</h3>
+<h3 id="get_filtered_variants_elements_filtered_variants_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -859,13 +3812,165 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets all Enhancers and Promoters in the given gene and species, filtered by given list.
+## get_filtered_Enh_Prom_elements_filtered_Enh_Prom_post
 
 <a id="opIdget_filtered_Enh_Prom_elements_filtered_Enh_Prom_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/filtered_Enh_Prom?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/filtered_Enh_Prom?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/filtered_Enh_Prom?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/filtered_Enh_Prom',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/filtered_Enh_Prom', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/filtered_Enh_Prom', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/filtered_Enh_Prom?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/filtered_Enh_Prom", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/filtered_Enh_Prom`
+
+*Gets all Enhancers and Promoters in the given gene and species, filtered by given list.*
 
 Returns a list of Elements for the given gene and species names.
  Additionally only returns elements that are present in the given list.
@@ -879,7 +3984,7 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-enhancers-and-promoters-in-the-given-gene-and-species,-filtered-by-given-list.-parameters">Parameters</h3>
+<h3 id="get_filtered_enh_prom_elements_filtered_enh_prom_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -904,14 +4009,14 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-enhancers-and-promoters-in-the-given-gene-and-species,-filtered-by-given-list.-responses">Responses</h3>
+<h3 id="get_filtered_enh_prom_elements_filtered_enh_prom_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-all-enhancers-and-promoters-in-the-given-gene-and-species,-filtered-by-given-list.-responseschema">Response Schema</h3>
+<h3 id="get_filtered_enh_prom_elements_filtered_enh_prom_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -930,13 +4035,165 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets all Transcription Factor Binding Sites in the given gene and species, filtered by given list.
+## get_filtered_TFBS_elements_filtered_TFBS_post
 
 <a id="opIdget_filtered_TFBS_elements_filtered_TFBS_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/filtered_TFBS?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/filtered_TFBS?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/filtered_TFBS?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/filtered_TFBS',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/filtered_TFBS', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/filtered_TFBS', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/filtered_TFBS?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/filtered_TFBS", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/filtered_TFBS`
+
+*Gets all Transcription Factor Binding Sites in the given gene and species, filtered by given list.*
 
 Returns a list of Elements for the given gene and species names.
  Additionally only returns elements that are present in the given list.
@@ -950,7 +4207,7 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-transcription-factor-binding-sites-in-the-given-gene-and-species,-filtered-by-given-list.-parameters">Parameters</h3>
+<h3 id="get_filtered_tfbs_elements_filtered_tfbs_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -975,14 +4232,14 @@ Returns a list of Elements for the given gene and species names.
 ]
 ```
 
-<h3 id="gets-all-transcription-factor-binding-sites-in-the-given-gene-and-species,-filtered-by-given-list.-responses">Responses</h3>
+<h3 id="get_filtered_tfbs_elements_filtered_tfbs_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-all-transcription-factor-binding-sites-in-the-given-gene-and-species,-filtered-by-given-list.-responseschema">Response Schema</h3>
+<h3 id="get_filtered_tfbs_elements_filtered_tfbs_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1001,13 +4258,165 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets a processed list of TFBS's.
+## get_mapped_TFBS_elements_mapped_TFBS_post
 
 <a id="opIdget_mapped_TFBS_elements_mapped_TFBS_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/mapped_TFBS?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/mapped_TFBS?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/mapped_TFBS?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/mapped_TFBS',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/mapped_TFBS', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/mapped_TFBS', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/mapped_TFBS?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/mapped_TFBS", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/mapped_TFBS`
+
+*Gets a processed list of TFBS's.*
 
 Returns a list of Segments, filtered by the given gene and species names, the given list, and the given range.
 
@@ -1022,7 +4431,7 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-tfbs's.-parameters">Parameters</h3>
+<h3 id="get_mapped_tfbs_elements_mapped_tfbs_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1048,14 +4457,14 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-tfbs's.-responses">Responses</h3>
+<h3 id="get_mapped_tfbs_elements_mapped_tfbs_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-a-processed-list-of-tfbs's.-responseschema">Response Schema</h3>
+<h3 id="get_mapped_tfbs_elements_mapped_tfbs_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1075,13 +4484,165 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets a processed list of Enhancers and Promoters
+## get_mapped_Enh_Prom_elements_mapped_Enh_Prom_post
 
 <a id="opIdget_mapped_Enh_Prom_elements_mapped_Enh_Prom_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/mapped_Enh_Prom?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/mapped_Enh_Prom?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/mapped_Enh_Prom?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/mapped_Enh_Prom',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/mapped_Enh_Prom', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/mapped_Enh_Prom', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/mapped_Enh_Prom?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/mapped_Enh_Prom", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/mapped_Enh_Prom`
+
+*Gets a processed list of Enhancers and Promoters*
 
 Returns a list of Segments, filtered by the given gene and species names, the given list, and the given range.
 
@@ -1096,7 +4657,7 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-enhancers-and-promoters-parameters">Parameters</h3>
+<h3 id="get_mapped_enh_prom_elements_mapped_enh_prom_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1122,14 +4683,14 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-enhancers-and-promoters-responses">Responses</h3>
+<h3 id="get_mapped_enh_prom_elements_mapped_enh_prom_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-a-processed-list-of-enhancers-and-promoters-responseschema">Response Schema</h3>
+<h3 id="get_mapped_enh_prom_elements_mapped_enh_prom_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1149,13 +4710,165 @@ Status Code **200**
 This operation does not require authentication
 </aside>
 
-## Gets a processed list of Variant's.
+## get_mapped_Variants_elements_mapped_Variants_post
 
 <a id="opIdget_mapped_Variants_elements_mapped_Variants_post"></a>
 
 > Code samples
 
+```shell
+# You can also use wget
+curl -X POST /elements/mapped_Variants?gene_name=string&species_name=string&start=0&end=0 \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json'
+
+```
+
+```http
+POST /elements/mapped_Variants?gene_name=string&species_name=string&start=0&end=0 HTTP/1.1
+
+Content-Type: application/json
+Accept: application/json
+
+```
+
+```javascript
+const inputBody = '[
+  "string"
+]';
+const headers = {
+  'Content-Type':'application/json',
+  'Accept':'application/json'
+};
+
+fetch('/elements/mapped_Variants?gene_name=string&species_name=string&start=0&end=0',
+{
+  method: 'POST',
+  body: inputBody,
+  headers: headers
+})
+.then(function(res) {
+    return res.json();
+}).then(function(body) {
+    console.log(body);
+});
+
+```
+
+```ruby
+require 'rest-client'
+require 'json'
+
+headers = {
+  'Content-Type' => 'application/json',
+  'Accept' => 'application/json'
+}
+
+result = RestClient.post '/elements/mapped_Variants',
+  params: {
+  'gene_name' => 'string',
+'species_name' => 'string',
+'start' => 'integer',
+'end' => 'integer'
+}, headers: headers
+
+p JSON.parse(result)
+
+```
+
+```python
+import requests
+headers = {
+  'Content-Type': 'application/json',
+  'Accept': 'application/json'
+}
+
+r = requests.post('/elements/mapped_Variants', params={
+  'gene_name': 'string',  'species_name': 'string',  'start': '0',  'end': '0'
+}, headers = headers)
+
+print(r.json())
+
+```
+
+```php
+<?php
+
+require 'vendor/autoload.php';
+
+$headers = array(
+    'Content-Type' => 'application/json',
+    'Accept' => 'application/json',
+);
+
+$client = new \GuzzleHttp\Client();
+
+// Define array of request body.
+$request_body = array();
+
+try {
+    $response = $client->request('POST','/elements/mapped_Variants', array(
+        'headers' => $headers,
+        'json' => $request_body,
+       )
+    );
+    print_r($response->getBody()->getContents());
+ }
+ catch (\GuzzleHttp\Exception\BadResponseException $e) {
+    // handle exception or api errors.
+    print_r($e->getMessage());
+ }
+
+ // ...
+
+```
+
+```java
+URL obj = new URL("/elements/mapped_Variants?gene_name=string&species_name=string&start=0&end=0");
+HttpURLConnection con = (HttpURLConnection) obj.openConnection();
+con.setRequestMethod("POST");
+int responseCode = con.getResponseCode();
+BufferedReader in = new BufferedReader(
+    new InputStreamReader(con.getInputStream()));
+String inputLine;
+StringBuffer response = new StringBuffer();
+while ((inputLine = in.readLine()) != null) {
+    response.append(inputLine);
+}
+in.close();
+System.out.println(response.toString());
+
+```
+
+```go
+package main
+
+import (
+       "bytes"
+       "net/http"
+)
+
+func main() {
+
+    headers := map[string][]string{
+        "Content-Type": []string{"application/json"},
+        "Accept": []string{"application/json"},
+    }
+
+    data := bytes.NewBuffer([]byte{jsonReq})
+    req, err := http.NewRequest("POST", "/elements/mapped_Variants", data)
+    req.Header = headers
+
+    client := &http.Client{}
+    resp, err := client.Do(req)
+    // ...
+}
+
+```
+
 `POST /elements/mapped_Variants`
+
+*Gets a processed list of Variant's.*
 
 Returns a list of Segments, filtered by the given gene and species names, the given list, and the given range.
 
@@ -1170,7 +4883,7 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-variant's.-parameters">Parameters</h3>
+<h3 id="get_mapped_variants_elements_mapped_variants_post-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
@@ -1196,14 +4909,14 @@ The segments containg data to be displayed and widths that add up to 100.
 ]
 ```
 
-<h3 id="gets-a-processed-list-of-variant's.-responses">Responses</h3>
+<h3 id="get_mapped_variants_elements_mapped_variants_post-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
 |422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
-<h3 id="gets-a-processed-list-of-variant's.-responseschema">Response Schema</h3>
+<h3 id="get_mapped_variants_elements_mapped_variants_post-responseschema">Response Schema</h3>
 
 Status Code **200**
 
@@ -1218,124 +4931,6 @@ Status Code **200**
 |»» width|number|true|none|Width percentage (0-100)|
 |»» start|integer|true|none|start of this element|
 |»» end|integer|true|none|end of this element|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-<h1 id="fastapi-species">species</h1>
-
-## Gets all species names
-
-<a id="opIdget_names_species_names_get"></a>
-
-> Code samples
-
-`GET /species/names`
-
-Returns a distinct list of all species in the database
-
-> Example responses
-
-> 200 Response
-
-```json
-[
-  "string"
-]
-```
-
-<h3 id="gets-all-species-names-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|Inline|
-
-<h3 id="gets-all-species-names-responseschema">Response Schema</h3>
-
-Status Code **200**
-
-*Response Get Names Species Names Get*
-
-|Name|Type|Required|Restrictions|Description|
-|---|---|---|---|---|
-|Response Get Names Species Names Get|[string]|false|none|none|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## Get's species id
-
-<a id="opIdget_id_species_id_get"></a>
-
-> Code samples
-
-`GET /species/id`
-
-Returns id of species matching the given species name
-
-Raises a 404 exception if unable to find a matching species
-
-<h3 id="get's-species-id-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|name|query|string|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-0
-```
-
-<h3 id="get's-species-id-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|integer|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## Get's assemblies
-
-<a id="opIdget_assemblies_species_assemblies_get"></a>
-
-> Code samples
-
-`GET /species/assemblies`
-
-Returns the assembly for the given species name
-
-Raises a 404 exception if unable to find a matching species
-
-<h3 id="get's-assemblies-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|species_name|query|string|true|none|
-
-> Example responses
-
-> 200 Response
-
-```json
-{
-  "assembly": "string"
-}
-```
-
-<h3 id="get's-assemblies-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful Response|[Assembly](#schemaassembly)|
-|422|[Unprocessable Entity](https://tools.ietf.org/html/rfc2518#section-10.3)|Validation Error|[HTTPValidationError](#schemahttpvalidationerror)|
 
 <aside class="success">
 This operation does not require authentication
