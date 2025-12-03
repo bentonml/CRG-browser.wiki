@@ -451,6 +451,7 @@ We collected our data from the following sources:
 - **BEDTools** - https://github.com/arq5x/bedtools2
 - **MotifMap** - https://motifmap.ics.uci.edu/
 - **MGAP (Macaque Genome Annotation Portal)** - https://mgap.ohsu.edu/
+- **MEME Suite** - https://meme-suite.org/meme/
 
 Additional data was provided by our supervisor, Dr. Mary Lauren Benton.
 
