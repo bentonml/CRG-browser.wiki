@@ -445,13 +445,15 @@ CoRGi is developed by undergraduate students in Baylor University's Department o
 We collected our data from the following sources:
 
 - **Ensembl** - https://useast.ensembl.org/index.html
+- **MGAP (Macaque Genome Annotation Portal)** - https://mgap.ohsu.edu/
+- **GWAS Catalog** - https://www.ebi.ac.uk/gwas/
 - **Mouse Genome Informatics** - https://www.informatics.jax.org/
 - **UCSC Genome Browser** - https://genome.ucsc.edu/
 - **PHAST (PhastCons/PhyloP)** - http://compgen.cshl.edu/phastweb
 - **BEDTools** - https://github.com/arq5x/bedtools2
 - **MotifMap** - https://motifmap.ics.uci.edu/
-- **MGAP (Macaque Genome Annotation Portal)** - https://mgap.ohsu.edu/
 - **MEME Suite** - https://meme-suite.org/meme/
+
 
 Additional data was provided by our supervisor, Dr. Mary Lauren Benton.
 
