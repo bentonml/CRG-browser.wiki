@@ -36,8 +36,7 @@ CoRGi uses the Python framework FastAPI, along with SQLAlchemy. The directory ``
 The ``/backend`` directory contains two directories: ``/backend/data`` and ``/backend/routers``. The ``data`` directory houses the CSV data files prepared by the bioinformatics students on CoRGi's development team. The ``routers`` directory contains Python files that define asynchronous functions for retrieving data from the database.
 
 All of the files in the ``/backend/routers`` directory are named based on what table in the database they are interacting with.
-Only exception is the regulatory elements file which contains any functions pertaining to the Variants, TranscriptionFactorBindingSites or the EN
-nhancersPromoters table.
+Only exception is the regulatory elements file which contains any functions pertaining to the Variants, TranscriptionFactorBindingSites or the EnhancersPromoters table.
 
 ## ``/database``
 
